@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡CONTESTAME SARA!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #ff4757;
+            --secondary: #2ed573;
+            --bg: #0f0f1a;
+            --envelope-color: #cf3a3a;
+            --envelope-dark: #a82e2e;
+            --paper-color: #ffffff;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: white;
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        /* Contenedor superior para que el texto nunca sea tapado */
+        .header {
+            position: fixed;
+            top: 50px;
+            z-index: 100; /* Siempre por encima de los botones */
+            pointer-events: none; /* Para que el botón NO pueda pasar por detrás sin problemas */
+            text-align: center;
+        }
+
+        h1 {
+            font-size: clamp(2rem, 8vw, 3.5rem);
+            color: #ffda79;
+            text-shadow: 4px 4px var(--primary);
+            margin: 0;
+            font-weight: 900;
+        }
+
+        #mensaje-burlon {
+            height: 40px;
+            color: #7bed9f;
+            font-weight: 600;
+            font-size: 1.2rem;
+            margin-top: 10px;
+        }
+
+        .button-wrapper {
+            display: flex;
+            gap: 100px;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            margin-top: 80px;
+        }
+
+        .btn {
+            padding: 18px 45px;
+            font-size: 1.5rem;
+            font-weight: 900;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+            text-transform: uppercase;
+        }
+
+        #si { 
+            background-color: var(--secondary); 
+            color: white; 
+            position: relative; 
+            z-index: 5; 
+        }
+
+        #no { 
+            background-color: var(--primary); 
+            color: white; 
+            position: relative; 
+            z-index: 10; 
+        }
+
+        /* --- ESCENA DE LA CARTA --- */
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.92);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .envelope-container {
+            position: relative;
+            width: 350px;
+            height: 250px;
+            perspective: 1000px;
+        }
+
+        .envelope {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background: var(--envelope-color);
+            border-radius: 0 0 10px 10px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+            z-index: 2;
+        }
+
+        .flap {
+            position: absolute;
+            top: 0;
+            width: 0;
+            height: 0;
+            border-left: 175px solid transparent;
+            border-right: 175px solid transparent;
+            border-top: 135px solid var(--envelope-dark);
+            transform-origin: top;
+            transition: transform 0.5s ease-in-out;
+            z-index: 4;
+        }
+
+        .letter {
+            position: absolute;
+            bottom: 10px;
+            left: 5%;
+            width: 90%;
+            height: 85%;
+            background: var(--paper-color);
+            border-radius: 5px;
+            padding: 25px;
+            box-sizing: border-box;
+            transition: transform 0.7s ease-in-out, height 0.7s ease-in-out;
+            z-index: 1;
+            box-shadow: 0 0 15px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        .letter-content {
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out 0.8s;
+            color: #222;
+            text-align: center;
+        }
+
+        .letter-content p {
+            font-size: 1.3rem;
+            margin: 0;
+            font-weight: 500;
+        }
+
+        .envelope-container.opened .flap {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+
+        .envelope-container.opened .letter {
+            transform: translateY(-130px);
+            height: 260px;
+            z-index: 3;
+        }
+
+        .envelope-container.opened .letter-content {
+            opacity: 1;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>¡Contestame Sara!! 🙄💅</h1>
+        <div id="mensaje-burlon">¡A ver si me alcanzas, lenta!</div>
+    </div>
+
+    <div class="button-wrapper">
+        <button id="si" class="btn" onclick="abrirCarta()">SÍ</button>
+        <button id="no" class="btn" onmouseover="moverYCambiar()" onclick="moverYCambiar()">NO</button>
+    </div>
+
+    <div id="overlay" class="overlay">
+        <div id="envelope-wrapper" class="envelope-container">
+            <div class="flap"></div>
+            <div class="envelope"></div>
+            <div class="letter">
+                <div class="letter-content">
+                    <p>Sabía que ibas a decir que sí...</p>
+                    <p style="font-size: 2.5rem; margin-top: 15px;">😝😝😝</p>
+                    <p style="margin-top: 15px; font-size: 1.1rem; color: #666;">No tenías de otra, reina.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let intentos = 0;
+        let escalaSi = 1;
+        let escalaNo = 1;
+        const maxEscalaSi = 2.5; // Límite para que no tape las letras
+
+        const btnSi = document.getElementById('si');
+        const btnNo = document.getElementById('no');
+        const mensaje = document.getElementById('mensaje-burlon');
+        
+        const frases = [
+            "¡Casi! Intenta de nuevo 😜",
+            "¿Tan mala puntería, Sara? 😂",
+            "Nop, ese botón no es para ti...",
+            "¡Uy! Por un pelito 🐢",
+            "El SÍ se ve más atractivo, ¿no? 😏",
+            "¡Mira como crece el SÍ! ✨",
+            "¿Dónde está el NO? Se encogió 🤏",
+            "Ríndete, ya casi no hay botón... 💅",
+            "¡Último intento antes del adiós! 🙊",
+            "¡JA! Adios botón NO. Toca el SÍ. 🤡"
+        ];
+
+        function moverYCambiar() {
+            if (intentos < 10) {
+                // Mover el botón NO
+                const x = Math.random() * (window.innerWidth - btnNo.offsetWidth);
+                const y = Math.random() * (window.innerHeight - btnNo.offsetHeight);
+                
+                btnNo.style.position = 'fixed';
+                btnNo.style.left = x + 'px';
+                btnNo.style.top = y + 'px';
+                
+                // Crecimiento controlado del SÍ
+                if (escalaSi < maxEscalaSi) {
+                    escalaSi += 0.25;
+                }
+                
+                // El NO se encoge hasta ser casi un punto
+                escalaNo -= 0.08; 
+                
+                btnSi.style.transform = `scale(${escalaSi})`;
+                btnNo.style.transform = `scale(${escalaNo})`;
+
+                mensaje.innerText = frases[intentos];
+                intentos++;
+            } else {
+                btnNo.style.display = 'none';
+                mensaje.innerText = "¡Te quedaste sin opciones! Dale al SÍ 😎";
+            }
+        }
+
+        function abrirCarta() {
+            document.getElementById('overlay').style.display = 'flex';
+            setTimeout(() => {
+                document.getElementById('envelope-wrapper').classList.add('opened');
+            }, 400);
+        }
+    </script>
+</body>
+</html>
+
